@@ -3,12 +3,12 @@ require("dotenv").config();
 const express = require("express");
 const app = express();
 const { connectDB } = require("./src/config/db");
-const booksRouter = require("./src/api/routes/book");
+const productsRouter = require("./src/api/routes/product");
 
 connectDB();
 
 app.use(express.json());
-app.use("/api/v1/books", booksRouter);
+app.use("/api/v1/products", productsRouter);
 const PORT = 3000;
 
 
