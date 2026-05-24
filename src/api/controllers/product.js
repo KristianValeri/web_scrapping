@@ -24,7 +24,7 @@ const insertManyProducts = async (req, res) => {
 
 const getProducts = async (req, res) => {
   try {
-    const products = await product.find()
+    const products = await Product.find()
     res.status(200).json(products)
   } catch (error) {
     res.status(500).json({ message: error.message })
@@ -35,7 +35,7 @@ const putProducts = async (req, res) => {
   try {
     const { id } = req.params
     const { title, img, price } = req.body
-    const updatedProduct = await product.findByIdAndUpdate(
+    const updatedProduct = await Product.findByIdAndUpdate(
       id,
       { title, img, price },
       { new: true }
